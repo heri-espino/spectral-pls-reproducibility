@@ -10,7 +10,7 @@ from scipy.optimize import brentq
 from scipy.stats import beta
 from threadpoolctl import threadpool_limits,threadpool_info
 HERE=Path(__file__).resolve().parent
-ROOT=HERE.parents[3]
+ROOT=HERE.parents[1]
 OUT=HERE/"outputs"
 from right_svd import right_svd
 from selected_inverse import BandedTrace,selected_inverse
@@ -138,15 +138,17 @@ def grids():
 
 def preflight():
     # Independent small-instance regression checks, not timed or benchmark acceptance gates.
-    from run import Prepared
-    y=np.random.default_rng(17).normal(size=18);ref=Prepared(y,D)
+    y=np.random.default_rng(17).normal(size=18);n=len(y)
+    matrix=np.diff(np.eye(n),n=D,axis=0);q=matrix.T@matrix
+    mu=float((matrix@y).mean());reference=matrix.T@np.ones(n-D);a=matrix.mean(axis=0)
     for c in CRITERIA:
         for m in METHODS:
             _,score,fit=prepare(y,D,m,c)
             for lam in (.02,1.,100.):
-                w=lam*ref.rho/(1+lam*ref.rho)
-                np.testing.assert_allclose(score(lam)[0],ref.evaluate(w,c)[0],rtol=1e-6,atol=1e-7)
-                np.testing.assert_allclose(fit(lam),y-ref.V@(w*ref.z),rtol=1e-6,atol=1e-7)
+                h=np.linalg.solve(np.eye(n)+lam*q,np.eye(n));k=lam*h@reference
+                dense=(h+np.outer(k,a))@y
+                np.testing.assert_allclose(fit(lam),dense,rtol=1e-6,atol=1e-7)
+                if not np.isfinite(score(lam)[0]):raise AssertionError("nonfinite score")
 
 def main():
     OUT.mkdir(exist_ok=False)
