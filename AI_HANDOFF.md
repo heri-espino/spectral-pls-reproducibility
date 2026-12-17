@@ -1,7 +1,7 @@
 # Handoff
 
-Partial migration: published timing CSV records (6510 searches); replay generates median timings; smoke runs five methods for d=1,2,3 and checks fits against dense direct solves. Full benchmark configuration is implemented but has not been executed. A fresh full benchmark writes separate results and must not replace published timings.
+The migration now connects mathematical validation, independent score verification, exact CV nonconvexity, fixed-seed reference/forecasting, published timing replay, paper timing figures/tables, supplementary outputs, and the configured d=1,2,3 benchmark through `reproduce.py`.
 
-Still required: migrate mathematical validation, nonconvexity and forecasting experiments; numerical score verification against independent deletion refits; migrate candidate score and selected-fit records if needed for published numerical agreement; reproduce all published tables and figures and add supplementary material; verify new library API compatibility and AwesomeFigures rendering; clean conda installation, lock versions and comprehensive tests; execute full d=1,2,3 benchmark on suitable machine; implement robust resume/checkpointing and complete master workflow. Original d=3 benchmark numerical outputs must remain distinct from fresh timings.
+The original 6,510 d=3 timing records remain under `results/published_timing/`. Fresh benchmark output is separate. Synthetic observations are generated at runtime. Root packaging installs the vendored TrendEstimation and AwesomeFigures sources, and Windows setup targets the `spectral-pls-reproducibility` Conda environment without deleting an existing environment.
 
-Upstream AwesomeFigures pyproject contains duplicate dependency keys; source is vendored directly. No clean packaging or rendering validation has been completed.
+No setup or experiment mode was run during migration. Only lightweight static checks are expected before merge. The full benchmark therefore remains computationally unverified, and all runtime numerical/figure behavior must be confirmed by the user before reporting agreement.

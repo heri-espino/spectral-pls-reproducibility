@@ -1,5 +1,10 @@
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+results/replay/
 results/smoke/
 results/full/
-results/replay/
+supplementary_material/replay/
+supplementary_material/smoke/
+supplementary_material/full/

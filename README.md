@@ -1,15 +1,49 @@
 # Spectral PLS reproducibility
 
-**Draft: the timing workflow runs; the remaining paper experiments and figures have not yet been migrated.**
+This self-contained artifact reproduces the computational experiments for the spectral penalized least-squares paper. It vendors the required TrendEstimation and AwesomeFigures source under `src/`, with their license notices. Synthetic observations are generated at runtime from fixed parameters and seeds; no generated datasets are committed.
 
-This repository contains paper-specific computational material and copies of TrendEstimation and AwesomeFigures under src/. Synthetic observations are generated at runtime.
+## Windows setup
 
-Create an environment using conda env create -f environment.yml, then conda activate spectral-pls. Run:
+Double-click `setup_windows.bat`, or run:
 
-- python reproduce.py --mode replay reconstructs medians from 6,510 original d=3 timing records.
-- python reproduce.py --mode smoke checks all five backends against a direct fit and runs a small benchmark for d=1,2,3.
-- python reproduce.py --mode full runs the matched timing protocol for d=1,2,3, n=32–2048, grids of 100 and 400, and 31 seeds. This is computationally expensive.
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_windows.ps1
+conda activate spectral-pls-reproducibility
+```
 
-Fresh results are separate from published measurements and do not overwrite existing results. Delete or change the output directory to rerun a mode using --output PATH. Timing values and performance rankings depend on machine and software. Full mode has not yet been executed or validated. This script does not regenerate the paper's remaining figures, tables, nonconvexity or forecasting results. The environment is preliminary and was not tested through conda.
+The script creates the environment when absent and updates it when present. It never removes an existing environment. For manual setup:
 
-The original timing implementation is adapted to use the current vendored solver's private banded-matrix helper. The original benchmark does not directly use the vendored TrendEstimation SVD implementation. It should not be described as a benchmark of updated library APIs without additional work.
+```powershell
+conda env create -f environment.yml
+conda activate spectral-pls-reproducibility
+python -m pip install -e .
+```
+
+The root packaging configuration installs both vendored libraries. AwesomeFigures' upstream packaging metadata is not used, so its historical duplicate dependency keys do not affect installation.
+
+## Reproduction modes
+
+Run from the repository root:
+
+```powershell
+python reproduce.py --mode replay
+python reproduce.py --mode smoke
+python reproduce.py --mode full
+```
+
+- `replay` reads the immutable 6,510 published d=3 searches and reconstructs timing summaries, three criterion tables, and linear/log timing figures. It does not benchmark.
+- `smoke` runs reduced mathematical/score checks, the exact CV witness and a smaller fixed-seed illustration, a reduced forecasting check, and 45 matched timing searches across five methods and d=1,2,3.
+- `full` runs the mathematical validation, CV nonconvexity illustrations, nine-path reference/forecasting study, published-record replay, and the configured d=1,2,3 timing study for n=32–2048, M=100/400, three criteria, five methods, and 31 seeds.
+
+Modes refuse to overwrite their default output directories. Use `--output PATH` for a different primary output location; supplementary outputs still use `supplementary_material/<mode>/`.
+
+## Layout
+
+- `experiments/mathematical_validation/`: spectral identities, fitted-trend parity, and CV/GCV/SURE scores checked against independent dense calculations and deletion refits.
+- `experiments/cv_nonconvexity/`: exact four-point rational witness, Sturm certificate, and fixed-seed beta-mixture stationary-point illustration.
+- `experiments/matched_timing_benchmark/`: the five-method timing implementation and paper timing renderer.
+- `experiments/reference_and_forecasting/`: runtime-generated linear observations, empirical difference references, training-only selection, continuation checks, table, and figure.
+- `results/published_timing/`: immutable original d=3 measurements used only for replay.
+- `supplementary_material/`: generated validation details and supplementary figures.
+
+Timing results are machine- and software-dependent. The full d=1,2,3 benchmark has not been executed in this repository migration; do not interpret its configuration as a measured result. Forecast errors are descriptive for one fixed realization and are not used for selection.
