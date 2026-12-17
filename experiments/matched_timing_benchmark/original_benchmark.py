@@ -12,9 +12,7 @@ from threadpoolctl import threadpool_limits,threadpool_info
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[3]
 OUT=HERE/"outputs"
-sys.path.insert(0,str(HERE.parent/"experiment016"))
-from benchmark import right_svd
-sys.path.insert(0,str(ROOT/"paper/benchmarks/experiment006"))
+from right_svd import right_svd
 from selected_inverse import BandedTrace,selected_inverse
 NS=(32,64,128,256,512); MS=(100,400); SEEDS=tuple(range(31))
 METHODS=("SVD","Right","Gram","Banded","Naive")
