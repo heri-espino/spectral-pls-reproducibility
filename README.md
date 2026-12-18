@@ -35,7 +35,19 @@ python reproduce.py --mode full
 - `smoke` runs reduced mathematical/score checks, the exact CV witness and a smaller fixed-seed illustration, a reduced forecasting check, and 45 matched timing searches across five methods and d=1,2,3.
 - `full` runs the mathematical validation, CV nonconvexity illustrations, nine-path reference/forecasting study, published-record replay, and the configured d=1,2,3 timing study for n=32–2048, M=100/400, three criteria, five methods, and 31 seeds.
 
-Modes refuse to overwrite their default output directories. Use `--output PATH` for a different primary output location; supplementary outputs still use `supplementary_material/<mode>/`.
+Modes refuse to overwrite their default output directories unless explicitly resuming a timing checkpoint. Use `--output PATH` for a different primary output location; supplementary outputs still use `supplementary_material/<mode>/`.
+
+### Resume an interrupted timing benchmark
+
+Stop any earlier run and back up the existing `results/<mode>/` and `supplementary_material/<mode>/` directories. From the repository root, in the same Conda environment and on the same machine, run:
+
+```powershell
+python reproduce.py --mode full --resume
+```
+
+For an interrupted smoke benchmark, use `--mode smoke --resume`. Resumption requires an existing `matched_timing_benchmark/new_timings.csv` and earlier-stage directories. It validates the CSV schema, parameter keys and matched five-method groups, rejects duplicates or incomplete groups, and skips recorded searches (including recorded numerical failures, which are experimental outcomes). Earlier experiment outputs are left untouched. New records are saved atomically after each criterion; any uncheckpointed work may need to be repeated. Run only one process against an output directory. The full mode then completes the historical replay if not already done. If replay was interrupted, back up and move its two partial output directories before resuming again.
+
+`timing_sessions.json` records session start offsets and software/platform metadata. Legacy records without this metadata remain explicitly unidentified; do not mix timings from different machines or software builds. `environment.json` is written after all expected keys have been recorded, and reports successful and failed searches separately. A full run has 19,530 records and a smoke run has 45; counts alone are not evidence that every search succeeded.
 
 ## Layout
 
