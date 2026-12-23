@@ -1,61 +1,36 @@
-# Spectral PLS reproducibility
+# Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares
 
-This self-contained artifact reproduces the computational experiments for the spectral penalized least-squares paper. It vendors the required TrendEstimation and AwesomeFigures source under `src/`, with their license notices. Synthetic observations are generated at runtime from fixed parameters and seeds; no generated datasets are committed.
+This repository accompanies the manuscript prepared for submission to *Computational Statistics & Data Analysis*. It supports the paper's spectral formulas for CV, GCV, and SURE, its examples of CV nonconvexity, the matched comparison of five grid-search implementations, and the use of empirical difference references for forecasting.
 
-## Windows setup
+## Install
 
-Double-click `setup_windows.bat`, or run:
+From a clone of this repository, create a Python 3.11 environment and install the package locally.
 
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\setup_windows.ps1
-conda activate spectral-pls-reproducibility
-```
+    conda env create -f environment.yml
+    conda activate spectral-pls-reproducibility
+    python -m pip install -e .
 
-The script creates the environment when absent and updates it when present. It never removes an existing environment. For manual setup:
+Windows users can run [setup_windows.bat](setup_windows.bat) or [setup_windows.ps1](setup_windows.ps1) to create or update the Conda environment. The artifact includes [TrendEstimation](src/trendestimation/LICENSE) and [AwesomeFigures](src/awesomefigures/LICENSE) with their respective MIT license notices.
 
-```powershell
-conda env create -f environment.yml
-conda activate spectral-pls-reproducibility
-python -m pip install -e .
-```
+## Reproduce the publication outputs
 
-The root packaging configuration installs both vendored libraries. AwesomeFigures' upstream packaging metadata is not used, so its historical duplicate dependency keys do not affect installation.
+    python reproduce.py --mode replay
 
-## Reproduction modes
+Replay is the default. It reads the [publication archive](results/published/) and writes CSV and LaTeX tables, vector figures, archived numerical validation records, and a completion report under [supplementary_material](supplementary_material/README.md) in the generated replay directory. It computes summaries for all three orders from the existing observations. The archived CV figures are copied because the sampled curves were saved only as figures. Repeat the command to refresh the reports, or use `--output PATH` to choose another directory.
 
-Run from the repository root:
+The [matched timing benchmark](results/published/matched_timing_benchmark/) contains 19,530 completed searches, 4,882,500 criterion evaluations, and 15,624 paired comparisons with two-sided SVD. All paired searches selected the same grid index as the reference. Criterion and trend discrepancies measure agreement with that implementation. Timing medians and rankings describe the archived measurements and depend on hardware, software, and BLAS configuration. The archive records the available environment and session metadata. The first 6,045 searches lack session-specific metadata.
 
-```powershell
-python reproduce.py --mode replay
-python reproduce.py --mode smoke
-python reproduce.py --mode full
-```
+## Run new experiments
 
-- `replay` reads the immutable 6,510 published d=3 searches and reconstructs timing summaries, three criterion tables, and linear/log timing figures. It does not benchmark.
-- `smoke` runs reduced mathematical/score checks, the exact CV witness and a smaller fixed-seed illustration, a reduced forecasting check, and 45 matched timing searches across five methods and d=1,2,3.
-- `full` runs the mathematical validation, CV nonconvexity illustrations, nine-path reference/forecasting study, published-record replay, and the configured d=1,2,3 timing study for n=32–2048, M=100/400, three criteria, five methods, and 31 seeds.
+    python reproduce.py --mode smoke
+    python reproduce.py --mode full
 
-Modes refuse to overwrite their default output directories unless explicitly resuming a timing checkpoint. Use `--output PATH` for a different primary output location; supplementary outputs still use `supplementary_material/<mode>/`.
+Smoke runs reduced checks and a 45-search benchmark. Full runs the complete independent workflow with 19,530 searches. They write to ignored directories under `runs/`. Both support timing checkpoint resumption with `--resume`. The [protocols and artifact map](REPRODUCIBILITY.md) describe the inputs, timing intervals, agreement metrics, output files, and resumption steps.
 
-### Resume an interrupted timing benchmark
+## Repository layout
 
-Stop any earlier run and back up the existing `results/<mode>/` and `supplementary_material/<mode>/` directories. From the repository root, in the same Conda environment and on the same machine, run:
-
-```powershell
-python reproduce.py --mode full --resume
-```
-
-For an interrupted smoke benchmark, use `--mode smoke --resume`. Resumption requires an existing `matched_timing_benchmark/new_timings.csv` and earlier-stage directories. It validates the CSV schema, parameter keys and matched five-method groups, rejects duplicates or incomplete groups, and skips recorded searches (including recorded numerical failures, which are experimental outcomes). Earlier experiment outputs are left untouched. New records are saved atomically after each criterion; any uncheckpointed work may need to be repeated. Run only one process against an output directory. The full mode then completes the historical replay if not already done. If replay was interrupted, back up and move its two partial output directories before resuming again.
-
-`timing_sessions.json` records session start offsets and software/platform metadata. Legacy records without this metadata remain explicitly unidentified; do not mix timings from different machines or software builds. `environment.json` is written after all expected keys have been recorded, and reports successful and failed searches separately. A full run has 19,530 records and a smoke run has 45; counts alone are not evidence that every search succeeded.
-
-## Layout
-
-- `experiments/mathematical_validation/`: spectral identities, fitted-trend parity, and CV/GCV/SURE scores checked against independent dense calculations and deletion refits.
-- `experiments/cv_nonconvexity/`: exact four-point rational witness, Sturm certificate, and fixed-seed beta-mixture stationary-point illustration.
-- `experiments/matched_timing_benchmark/`: the five-method timing implementation and paper timing renderer.
-- `experiments/reference_and_forecasting/`: runtime-generated linear observations, empirical difference references, training-only selection, continuation checks, table, and figure.
-- `results/published_timing/`: immutable original d=3 measurements used only for replay.
-- `supplementary_material/`: generated validation details and supplementary figures.
-
-Timing results are machine- and software-dependent. The full d=1,2,3 benchmark has not been executed in this repository migration; do not interpret its configuration as a measured result. Forecast errors are descriptive for one fixed realization and are not used for selection.
+- [experiments/](experiments/) contains each experiment's protocol and code.
+- [results/published/](results/published/) contains the immutable records used for the manuscript.
+- [results/published_timing/](results/published_timing/) contains the earlier 6,510-search, third-order benchmark. [results/historical/](results/historical/) contains its earlier reports and previous smoke outputs.
+- [results/checksums.sha256](results/checksums.sha256) records SHA-256 hashes for all archived result and metadata files.
+- [supplementary_material/](supplementary_material/) holds generated publication outputs. [CITATION.cff](CITATION.cff) provides a software citation.

@@ -1,7 +1,9 @@
 # Project instructions
 
-Keep this a paper-specific, self-contained artifact. Preserve the license files under `src/`; do not require the original repositories at runtime. Generate synthetic observations from documented fixed parameters and seeds, and do not commit generated datasets.
+Keep this artifact self-contained and specific to the spectral PLS paper. Preserve the vendored source and license notices in `src/`. Generate synthetic inputs only from documented parameters and seeds. Keep newly generated datasets out of Git.
 
-Keep `results/published_timing/` immutable and separate from fresh measurements. New timing runs belong under mode-specific output directories. Do not claim numerical agreement or timing rankings without executing the relevant validation on the stated machine.
+Treat `results/published/`, `results/published_timing/`, and `results/historical/` as immutable. The current manuscript timing source is `results/published/matched_timing_benchmark/new_timings.csv` and its adjacent environment and session metadata. `results/published_timing/` contains the historical third-order benchmark. Keep it and the early reports under `results/historical/` out of current publication reports. Verify the archive against `results/checksums.sha256` and preserve raw bytes and metadata.
 
-Use the descriptive experiment folders already present and `supplementary_material/` for supplementary outputs. Do not add manuscript, `paper/`, `provenance/`, `archive/`, or `docs/` trees. Do not run setup or computational modes unless explicitly authorized.
+The default replay reads only publication records and generates tables, figures, and agreement statistics under `supplementary_material/replay/`. Smoke and full produce new observations under their separate ignored `runs/` directories. Run setup or experimental workloads only with explicit authorization. Qualify timing rankings as archive-specific and leave the first 6,045 records' session environments unidentified. Distinguish archived certificates from unexecuted verification code.
+
+Use the existing descriptive folders under `experiments/` and use `supplementary_material/` for supplementary reports. Do not add manuscript, `paper/`, `provenance/`, `archive/`, or `docs/` trees.

@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the repository and the manuscript when available."
+type: software
+title: "Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares — reproducibility software"
+authors:
+  - family-names: "Espino Montelongo"
+    given-names: "Heriberto"
+repository-code: "https://github.com/heri-espino/spectral-pls-reproducibility"

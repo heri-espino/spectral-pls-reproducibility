@@ -11,6 +11,7 @@ license = {text = "Repository components retain their included license notices"}
 dependencies = [
   "numpy>=1.26,<3",
   "scipy>=1.11,<2",
+  "sympy>=1.12,<2",
   "matplotlib>=3.8,<4",
   "colorspacious>=1.1.2,<2",
   "pillow>=10,<13",
