@@ -1,25 +1,16 @@
-"""Matched empirical-reference timing, separate criterion searches; frozen grids."""
-from pathlib import Path
-import csv, gzip, hashlib, json, os, platform, subprocess, sys
+"""Five matched implementations for the empirical-reference timing search."""
 from time import perf_counter
 import numpy as np
-import scipy
 from scipy.linalg import svd,eigh,inv,cho_solve_banded
 from scipy.special import expit
-from scipy.optimize import brentq
-from scipy.stats import beta
-from threadpoolctl import threadpool_limits,threadpool_info
-HERE=Path(__file__).resolve().parent
-ROOT=HERE.parents[1]
-OUT=HERE/"outputs"
-from right_svd import right_svd
-from selected_inverse import BandedTrace,selected_inverse
-NS=(32,64,128,256,512); MS=(100,400); SEEDS=tuple(range(31))
-METHODS=("SVD","Right","Gram","Banded","Naive")
-CRITERIA=("cv","gcv","sure"); D=3; SIGMA2=.25
-def write(name,rows):
-    with (OUT/name).open("w",newline="",encoding="utf-8") as f:
-        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+from .records import CRITERIA, METHODS
+from .right_svd import right_svd
+from .selected_inverse import BandedTrace, selected_inverse
+
+D = 3
+SIGMA2 = .25
+
+
 def prepare(y,d,m,c):
     n=len(y);r=n-d;diff=np.diff(y,n=d);mu=float(diff.mean())
     # Only contiguous stencils touching i are excluded; O(n) prefix sums.
@@ -116,76 +107,3 @@ def compare(result,reference,signal):
         fit_rmse_vs_svd=float(np.sqrt(np.mean((f-rf)**2))),
         smoothness_error=abs(i-j)/(row["M"]+1),
         regret=float(rv[i]-rv[j]),same_minimum=int(i==j))
-
-def grids():
-    out={};rows=[]
-    for n in NS:
-        t=perf_counter()
-        rho=svd(np.diff(np.eye(n),n=D,axis=0),compute_uv=False,lapack_driver="gesvd")**2
-        spec_ms=1000*(perf_counter()-t);lr=np.log(rho)
-        for M in MS:
-            vals=[]
-            for j in range(1,M+1):
-                s=j/(M+1);u=np.log(s/(1-s));lo=u-lr.max();hi=u-lr.min()
-                t=perf_counter()
-                z=brentq(lambda z:float(np.mean(expit(z+lr)))-s,lo-1e-12,hi+1e-12,xtol=1e-12)
-                lam=float(np.exp(z));dt=1000*(perf_counter()-t);vals.append(lam)
-                rows.append(dict(n=n,M=M,index=j,s_target=s,lambda_=lam,
-                    s_recovered=float(np.mean(expit(z+lr))),spectrum_ms=spec_ms,inverse_ms=dt))
-            assert np.all(np.diff(vals)>0)
-            out[n,M]=np.array(vals)
-    write("grids.csv",rows);return out
-
-def preflight():
-    # Independent small-instance regression checks, not timed or benchmark acceptance gates.
-    y=np.random.default_rng(17).normal(size=18);n=len(y)
-    matrix=np.diff(np.eye(n),n=D,axis=0);q=matrix.T@matrix
-    mu=float((matrix@y).mean());reference=matrix.T@np.ones(n-D);a=matrix.mean(axis=0)
-    for c in CRITERIA:
-        for m in METHODS:
-            _,score,fit=prepare(y,D,m,c)
-            for lam in (.02,1.,100.):
-                h=np.linalg.solve(np.eye(n)+lam*q,np.eye(n));k=lam*h@reference
-                dense=(h+np.outer(k,a))@y
-                np.testing.assert_allclose(fit(lam),dense,rtol=1e-6,atol=1e-7)
-                if not np.isfinite(score(lam)[0]):raise AssertionError("nonfinite score")
-
-def main():
-    OUT.mkdir(exist_ok=False)
-    rows=[];fit_arrays={};data={}
-    with threadpool_limits(limits=1):
-        preflight();lams=grids();pools=threadpool_info()
-        for n in NS:
-            x=np.linspace(0,1,n);signal=.6*beta.pdf(x,30,17)+.4*beta.pdf(x,3,11)
-            data[f"signal_{n}"]=signal
-            for seed in SEEDS:data[f"y_{n}_{seed}"]=signal+.5*np.random.default_rng(seed).normal(size=n)
-        np.savez_compressed(OUT/"series.npz",**data)
-        with gzip.open(OUT/"candidate_scores.csv.gz","wt",encoding="utf-8",newline="") as f:
-            fields=["n","M","seed","criterion","method","index","lambda_","score"]
-            writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader()
-            for c in CRITERIA:
-                for n in NS:
-                    for M in MS:
-                        for seed in SEEDS:
-                            y=data[f"y_{n}_{seed}"];signal=data[f"signal_{n}"]
-                            shift=(seed+CRITERIA.index(c)+(M==400))%5
-                            order=METHODS[shift:]+METHODS[:shift]
-                            results={m:search(n,M,seed,c,m,lams[n,M],y) for m in order}
-                            for m in METHODS:
-                                result=results[m];compare(result,results["SVD"],signal)
-                                row,v,fit=result;rows.append(row)
-                                if fit is not None:fit_arrays[f"{c}_{n}_{M}_{seed}_{m}"]=fit
-                                writer.writerows(dict(n=n,M=M,seed=seed,criterion=c,method=m,
-                                    index=j,lambda_=lam,score=s) for j,(lam,s) in enumerate(zip(lams[n,M],v),1))
-                        f.flush();write("raw_timings.csv",rows)
-                        print(f"{c} n={n} M={M}: {len(rows)} searches",flush=True)
-    np.savez_compressed(OUT/"selected_fits.npz",**fit_arrays)
-    assert len(rows)==4650 and sum(r["planned"] for r in rows)==1162500
-    manifest=dict(experiment="Experiment026",source_commit=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
-        runner=os.getenv("RUNNER_NAME",platform.node()),platform=platform.platform(),processor=platform.processor(),
-        python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,threadpools=pools,
-        seeds=list(SEEDS),searches=len(rows),scheduled=sum(r["planned"] for r in rows),
-        completed=sum(r["completed"] for r in rows),complete_searches=sum(r["status"]=="complete" for r in rows),
-        hashes={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in OUT.iterdir() if p.is_file()})
-    (OUT/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8")
-if __name__=="__main__":main()

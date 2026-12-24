@@ -1,15 +1,10 @@
-"""Five-backend joint-criterion pilot; use --full for matched 100/400 grids."""
-import argparse, csv, ctypes as C
-from time import perf_counter
+"""Right-only LAPACK DGESVD interface."""
+import ctypes as C
+
 import numpy as np
-from scipy.linalg import svd, svdvals, eigh, inv, cholesky_banded, cho_solve_banded, cython_lapack
-from scipy.optimize import brentq
-from scipy.special import expit, logit
-from scipy.stats import beta
-from threadpoolctl import threadpool_limits
+from scipy.linalg import cython_lapack
 
 
-# Same right-only LAPACK entry point as Experiment005.
 cap=cython_lapack.__pyx_capi__['dgesvd']; name=C.pythonapi.PyCapsule_GetName
 name.argtypes=[C.py_object]; name.restype=C.c_char_p
 ptr=C.pythonapi.PyCapsule_GetPointer; ptr.argtypes=[C.py_object,C.c_char_p];ptr.restype=C.c_void_p

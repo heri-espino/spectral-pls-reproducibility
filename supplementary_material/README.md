@@ -1,6 +1,5 @@
-# Supplementary outputs
+# Supplementary material
 
-The master workflow writes generated validation records and supplementary log-scale figures here, separated by mode. These outputs are intentionally not committed. Synthetic observations are regenerated from the fixed parameters and seeds documented in the experiment scripts.
+Run `python reproduce.py --mode replay` from the repository root to create `replay/`. The generated `tables/` directory contains CSV and LaTeX, `figures/` contains the vector timing plots and the other manuscript figures, and `numerical_validation/` contains archived validation records. `replay_manifest.json` reports benchmark coverage, agreement, and a count of the winning configurations for each timing measure.
 
-The immutable published d=3 timing records remain under `results/published_timing/`; new d=1,2,3 measurements are written under `results/full/matched_timing_benchmark/`.
-
+The [artifact map](../REPRODUCIBILITY.md) connects the output files to their archived sources. Fresh experimental output is under `runs/`.
