@@ -73,8 +73,7 @@ HERI_CMAP = LinearSegmentedColormap.from_list(
     "heri_iridescent",
     HERI_IRIDESCENT_HEX,
     N=256,
-)
-HERI_CMAP.set_bad(HERI_BAD_DATA_COLOR)
+).with_extremes(bad=HERI_BAD_DATA_COLOR)
 
 HERI_SAVEFIG_KWARGS = {
     "dpi": 600,
