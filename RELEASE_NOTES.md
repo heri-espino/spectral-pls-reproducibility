@@ -21,3 +21,7 @@ Replay builds the manuscript tables and timing figures from archived observation
 All 19,530 archived searches completed, covering 4,882,500 criterion evaluations. All 15,624 comparisons with two-sided SVD selected the same grid index. Timings exclude shared smoothness inversion and depend on the computing environment. Session metadata are unavailable for the first 6,045 searches.
 
 Use `python -m pytest -q` to check the archive and dependency specifications. For a short independent run, use `python reproduce.py --mode smoke`. See REPRODUCIBILITY.md for the full protocols.
+
+## Software credit and license
+
+Heriberto Espino-Montelongo is the sole software author. The software is released under the MIT License. See CITATION.cff for citation metadata.

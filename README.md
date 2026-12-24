@@ -47,3 +47,7 @@ Smoke runs reduced checks and a 45-search benchmark. Full runs the complete inde
 Espino-Montelongo, H. *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package* (version 1.0.0) [Computer software]. [GitHub repository](https://github.com/heri-espino/spectral-pls-reproducibility).
 
 Use [CITATION.cff](CITATION.cff) for machine-readable software metadata. Cite the manuscript separately when discussing its methods.
+
+## License
+
+The original software is distributed under the [MIT License](LICENSE). The bundled libraries retain their own MIT copyright notices.
