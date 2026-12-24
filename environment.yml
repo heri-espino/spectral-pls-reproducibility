@@ -5,7 +5,7 @@ dependencies:
   - python=3.11
   - numpy
   - scipy
-  - sympy
+  - "sympy>=1.13,<2"
   - matplotlib
   - colorspacious
   - pillow
