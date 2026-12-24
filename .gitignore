@@ -5,3 +5,5 @@ __pycache__/
 /runs/
 /supplementary_material/replay/
 /.venv/
+/build/
+/dist/

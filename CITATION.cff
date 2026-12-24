@@ -1,8 +1,24 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite the repository and the manuscript when available."
+message: "Please cite version 1.0.0 of this software when using the code or archived results."
 type: software
-title: "Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares — reproducibility software"
+title: "Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package"
+version: "1.0.0"
 authors:
-  - family-names: "Espino Montelongo"
+  - family-names: "Espino-Montelongo"
     given-names: "Heriberto"
+    affiliation: "Universidad de las Américas Puebla"
+    orcid: "https://orcid.org/0009-0009-1230-2931"
 repository-code: "https://github.com/heri-espino/spectral-pls-reproducibility"
+abstract: >-
+  Software and archived results for smoothing parameter selection in
+  finite-difference penalized least squares. The package includes exact
+  cross-validation examples, numerical validation, a matched benchmark of
+  five implementations and a forecasting illustration. Replay reconstructs
+  the reports from archived observations without repeating the benchmark.
+keywords:
+  - penalized least squares
+  - Whittaker-Henderson smoothing
+  - cross-validation
+  - smoothing parameter selection
+  - singular value decomposition
+  - computational reproducibility

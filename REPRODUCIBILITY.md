@@ -15,6 +15,8 @@ Use the LaTeX fragments with the `booktabs` package. For the main third-order CV
 
 ## Archive and earlier runs
 
+Commit identifiers below and in the environment snapshots refer to the development history before consolidation. They may no longer resolve on GitHub. The release contains the archived inputs and the checksum manifest, so replay requires no previous commits.
+
 The current benchmark originally lived in `results/full/matched_timing_benchmark/` and was completed in the checkpoints recorded by commits `b2eed10`, `13b4a65`, `696431c`, and `6017ba4`. Its CSV and the adjacent JSON metadata now live in [results/published/matched_timing_benchmark/](results/published/matched_timing_benchmark/). They retain the original names and bytes.
 
 The historical [results/published_timing/](results/published_timing/) dates to `c1e8444` and contains 6,510 searches with `d = 3`. Its original name reflects the former workflow. The current report excludes those searches, their [earlier standalone and full-workflow reports](results/historical/), and the previous smoke outputs. The historical metadata and derived files retain their original contents, including any old path references.

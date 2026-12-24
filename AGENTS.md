@@ -8,4 +8,4 @@ The default replay reads only publication records and generates tables, figures,
 
 Use the existing descriptive folders under `experiments/` and use `supplementary_material/` for supplementary reports. Do not add manuscript, `paper/`, `provenance/`, `archive/`, or `docs/` trees.
 
-Keep the release locks under environments/ fixed. Use a fresh prefix for validation. Preserve pyproject.toml compatibility ranges separately. Record actual platform execution separately from dependency resolution.
+Keep the archive version in pyproject.toml and CITATION.cff synchronized. Preserve the bundled libraries’ independent versions and notices. Keep the release locks under environments/ fixed. Use a fresh prefix for validation. Preserve pyproject.toml compatibility ranges separately. Record actual platform execution separately from dependency resolution.
