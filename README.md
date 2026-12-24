@@ -1,6 +1,10 @@
 # Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares
 
-This repository accompanies the manuscript prepared for submission to *Computational Statistics & Data Analysis*. It supports the paper's spectral formulas for CV, GCV, and SURE, its examples of CV nonconvexity, the matched comparison of five grid-search implementations, and the use of empirical difference references for forecasting.
+**Reproducibility package · Version 1.0.0**
+
+This repository accompanies the manuscript by Heriberto Espino-Montelongo and Daniela Cortés-Toto. It supports the paper's spectral formulas for CV, GCV, and SURE, its examples of CV nonconvexity, the matched comparison of five grid-search implementations, and the use of empirical difference references for forecasting.
+
+To reproduce the reported results, download the complete repository at the release tag, install the environment, and run `python reproduce.py --mode replay`. The Python wheel alone contains the bundled libraries. The scripts and the archived results live in the repository.
 
 ## Install
 
@@ -37,3 +41,13 @@ Smoke runs reduced checks and a 45-search benchmark. Full runs the complete inde
 - [results/published_timing/](results/published_timing/) contains the earlier 6,510-search, third-order benchmark. [results/historical/](results/historical/) contains its earlier reports and previous smoke outputs.
 - [results/checksums.sha256](results/checksums.sha256) records SHA-256 hashes for all archived result and metadata files.
 - [supplementary_material/](supplementary_material/) holds generated publication outputs. [CITATION.cff](CITATION.cff) provides a software citation.
+
+## Citation
+
+Espino-Montelongo, H. *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package* (version 1.0.0) [Computer software]. [GitHub repository](https://github.com/heri-espino/spectral-pls-reproducibility).
+
+Use [CITATION.cff](CITATION.cff) for machine-readable software metadata. Cite the manuscript separately when discussing its methods.
+
+## License
+
+The original software is distributed under the [MIT License](LICENSE). The bundled libraries retain their own MIT copyright notices.
