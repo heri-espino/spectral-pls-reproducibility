@@ -4,6 +4,8 @@ type: software
 license: MIT
 title: "Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package"
 version: "1.0.0"
+date-released: 2026-12-24
+doi: "10.5281/zenodo.25615000"
 authors:
   - family-names: "Espino-Montelongo"
     given-names: "Heriberto"

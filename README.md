@@ -1,6 +1,6 @@
 # Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares
 
-**Reproducibility package · Version 1.0.0**
+**Reproducibility package · Version 1.0.0** · [Zenodo DOI 10.5281/zenodo.25615000](https://doi.org/10.5281/zenodo.25615000)
 
 This repository accompanies the manuscript by Heriberto Espino-Montelongo and Daniela Cortés-Toto. It supports the paper's spectral formulas for CV, GCV, and SURE, its examples of CV nonconvexity, the matched comparison of five grid-search implementations, and the use of empirical difference references for forecasting.
 
@@ -44,7 +44,7 @@ Smoke runs reduced checks and a 45-search benchmark. Full runs the complete inde
 
 ## Citation
 
-Espino-Montelongo, H. *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package* (version 1.0.0) [Computer software]. [GitHub repository](https://github.com/heri-espino/spectral-pls-reproducibility).
+Espino-Montelongo, H. (2026). *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package* (v1.0.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25615000](https://doi.org/10.5281/zenodo.25615000)
 
 Use [CITATION.cff](CITATION.cff) for machine-readable software metadata. Cite the manuscript separately when discussing its methods.
 
