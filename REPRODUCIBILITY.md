@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Independent spectral and score checks | [mathematical_validation/](results/published/mathematical_validation/) | `numerical_validation/validation.csv` and `numerical_validation/summary.json` |
 | Proposition 9 and the beta-mixture CV illustration | [cv_nonconvexity/](results/published/cv_nonconvexity/) | `numerical_validation/cv_nonconvex.json`, `numerical_validation/stationary_points.csv`, and the archived figures in `figures/` |
-| Proposition 10, five-point CV example | No archived certificate. See the [exact verifier](experiments/cv_nonconvexity/five_point.py). | The new verifier is available in future runs and was left unexecuted during publication preparation. |
+| Proposition 10, five-point CV example | [cv_five_point.json](results/published/cv_nonconvexity/cv_five_point.json) | `numerical_validation/cv_five_point.json` (copied unchanged). Smoke and full runs invoke the [exact verifier](experiments/cv_nonconvexity/five_point.py). |
 | Matched timing tables and scaling plots | [new_timings.csv](results/published/matched_timing_benchmark/new_timings.csv) | `tables/timing_d*`, `tables/timing_winners.csv`, `figures/total_elapsed_d*`, and `figures/first_score_d*` |
 | Benchmark completion, selected-grid agreement, and numerical discrepancies | [new_timings.csv](results/published/matched_timing_benchmark/new_timings.csv) | `replay_manifest.json`, `tables/benchmark_completion.*`, `tables/benchmark_summary.csv`, `tables/discrepancies_by_order.csv`, `tables/criterion_profile_discrepancies.*`, and `tables/fitted_trend_discrepancies.*` |
 | Empirical-reference forecasting | [reference_and_forecasting/](results/published/reference_and_forecasting/) | `tables/forecast_table.tex`, `tables/forecast_summary.csv`, `tables/selected_orders.csv`, and `figures/linear_forecast.*` |
@@ -24,7 +24,7 @@ Run the integrity and archive-only regression checks from the repository root.
     shasum -a 256 -c results/checksums.sha256
     python -m pytest -q
 
-For pytest outside the Conda environment, install the test extra with `python -m pip install -e '.[test]'`. The checksum manifest covers all 94 original files. Tests check file coverage, benchmark keys and matched groups, and the manuscript's reported timing and discrepancy values.
+For pytest outside the Conda environment, install the test extra with `python -m pip install -e '.[test]'`. The checksum manifest covers all 95 archived files. Tests check file coverage, benchmark keys and matched groups, and the manuscript's reported timing and discrepancy values.
 
 ## Matched timing protocol
 
@@ -58,4 +58,4 @@ After an interruption in timing, stop the earlier process and back up its output
 
 A resumable run has the three earlier experiment directories and `matched_timing_benchmark/new_timings.csv`. If resuming a checkpoint from the older layout, copy it and the three earlier outputs into a fresh run directory, placing mathematical validation next to the other stages. The CSV must have unique keys and complete five-method groups. Resume skips recorded groups, including failures, and appends session metadata. Checkpoints are written atomically after each criterion. Uncheckpointed groups may be repeated. Run one process per output directory.
 
-The publication preparation exercised replay, archive parsing, and report generation only. Fresh smoke, full, timing resumption with real workloads, and the new Proposition 10 verification remain unexecuted in this revision.
+For a clean installation check, run smoke once in a fresh environment. Compare the generated five-point certificate with the archived file as parsed JSON because line endings can differ across platforms. Verify that all 45 searches completed in `runs/smoke/matched_timing_benchmark/environment.json`.

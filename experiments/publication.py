@@ -65,7 +65,7 @@ def replay(archive: Path, output: Path):
             for ext in ("pdf", "svg", "png"):
                 copyfile(cv / f"{name}.{ext}", figures / f"{name}.{ext}")
         math = archive / "mathematical_validation"
-        for file in (cv / "cv_nonconvex.json", cv / "stationary_points.csv",
+        for file in (cv / "cv_nonconvex.json", cv / "cv_five_point.json", cv / "stationary_points.csv",
                      math / "summary.json", math / "validation.csv"):
             copyfile(file, validation / file.name)
         with matplotlib.rc_context({"svg.hashsalt": "spectral-pls"}):
