@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 /runs/
 /supplementary_material/replay/
+/.venv/

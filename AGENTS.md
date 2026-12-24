@@ -7,3 +7,5 @@ Treat `results/published/`, `results/published_timing/`, and `results/historical
 The default replay reads only publication records and generates tables, figures, and agreement statistics under `supplementary_material/replay/`. Smoke and full produce new observations under their separate ignored `runs/` directories. Run setup or experimental workloads only with explicit authorization. Qualify timing rankings as archive-specific and leave the first 6,045 records' session environments unidentified. Replay copies both archived CV certificates unchanged. Compare fresh certificates as parsed JSON to allow for platform line endings.
 
 Use the existing descriptive folders under `experiments/` and use `supplementary_material/` for supplementary reports. Do not add manuscript, `paper/`, `provenance/`, `archive/`, or `docs/` trees.
+
+Keep the release locks under environments/ fixed. Use a fresh prefix for validation. Preserve pyproject.toml compatibility ranges separately. Record actual platform execution separately from dependency resolution.

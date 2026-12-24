@@ -4,13 +4,16 @@ This repository accompanies the manuscript prepared for submission to *Computati
 
 ## Install
 
-From a clone of this repository, create a Python 3.11 environment and install the package locally.
+Use a fresh environment from the repository root. On Windows x64 run [setup_windows.bat](setup_windows.bat) or [setup_windows.ps1](setup_windows.ps1), then `conda activate spectral-pls-locked`. Setup uses the Windows lock and leaves existing environments unchanged.
 
-    conda env create -f environment.yml
-    conda activate spectral-pls-reproducibility
-    python -m pip install -e .
+On Linux x86-64 use the following commands.
 
-Windows users can run [setup_windows.bat](setup_windows.bat) or [setup_windows.ps1](setup_windows.ps1) to create or update the Conda environment. The artifact includes [TrendEstimation](src/trendestimation/LICENSE) and [AwesomeFigures](src/awesomefigures/LICENSE) with their respective MIT license notices.
+    conda create -n spectral-pls-locked --file environments/conda-linux-64.lock
+    conda activate spectral-pls-locked
+    python -m pip install --no-index --no-deps --no-build-isolation -e .
+    python -m pip check
+
+See [environment specifications](environments/README.md) for the Python 3.11.18 pip lock, portable Conda recipe, platform details, and verification scope. The artifact includes [TrendEstimation](src/trendestimation/LICENSE) and [AwesomeFigures](src/awesomefigures/LICENSE) with their respective MIT license notices.
 
 ## Reproduce the publication outputs
 

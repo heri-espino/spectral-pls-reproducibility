@@ -24,7 +24,7 @@ Run the integrity and archive-only regression checks from the repository root.
     shasum -a 256 -c results/checksums.sha256
     python -m pytest -q
 
-For pytest outside the Conda environment, install the test extra with `python -m pip install -e '.[test]'`. The checksum manifest covers all 95 archived files. Tests check file coverage, benchmark keys and matched groups, and the manuscript's reported timing and discrepancy values.
+The [locked environments](environments/README.md) include pytest. The checksum manifest covers all 95 archived files. Tests check file coverage, benchmark keys and matched groups, and the manuscript's reported timing and discrepancy values.
 
 ## Matched timing protocol
 

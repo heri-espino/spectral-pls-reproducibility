@@ -1,14 +1,18 @@
+# Portable direct dependencies. For exact builds use environments/conda-*.lock.
 name: spectral-pls-reproducibility
 channels:
   - conda-forge
+  - nodefaults
 dependencies:
-  - python=3.11
-  - numpy
-  - scipy
-  - "sympy>=1.13,<2"
-  - matplotlib
-  - colorspacious
-  - pillow
-  - threadpoolctl
-  - pytest
-  - pip
+  - python==3.11.18
+  - numpy==2.4.6
+  - scipy==1.17.1
+  - sympy==1.14.0
+  - matplotlib-base==3.11.2
+  - colorspacious==1.1.2
+  - pillow==12.3.0
+  - threadpoolctl==3.8.0
+  - pytest==8.4.2
+  - pip==25.3
+  - setuptools==84.2.1
+  - wheel==0.48.0
