@@ -23,7 +23,16 @@ def test_archive_checksums():
         paths.add(path)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
     assert paths == {p for p in RESULTS.rglob("*") if p.is_file() and p != manifest}
-    assert len(paths) == 94
+    assert len(paths) == 95
+
+
+def test_replay_preserves_five_point_certificate(tmp_path):
+    from experiments.publication import replay
+
+    archive = RESULTS / "published"
+    replay(archive, tmp_path)
+    certificate = archive / "cv_nonconvexity" / "cv_five_point.json"
+    assert (tmp_path / "numerical_validation" / certificate.name).read_bytes() == certificate.read_bytes()
 
 
 def test_publication_summary(tmp_path):

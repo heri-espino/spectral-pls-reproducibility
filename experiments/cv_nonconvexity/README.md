@@ -8,6 +8,6 @@ The beta-mixture illustration uses 64 equally spaced points on [0, 1], order 3, 
 
 The [archive](../../results/published/cv_nonconvexity/) contains the rational certificate, numerical stationary-point CSV, and both original figures. Replay preserves the figures because their sampled curves were never stored separately.
 
-Proposition 10 uses order 1, zero fixed reference, and observations (2, −5, −2, 1, 5). The new verifier constructs the exact deletion-refit objective over the rationals, differentiates it, isolates positive roots, and checks the derivative sign pattern for the stationary points. The master smoke and full workflows include this verifier. It has no executed certificate in the archive and can be run separately.
+Proposition 10 uses order 1, zero fixed reference, and observations (2, −5, −2, 1, 5). The new verifier constructs the exact deletion-refit objective over the rationals, differentiates it, isolates positive roots, and checks the derivative sign pattern for the stationary points. The master smoke and full workflows include this verifier. Replay copies the [archived certificate](../../results/published/cv_nonconvexity/cv_five_point.json) unchanged. To verify it independently, run the following command with a fresh output path.
 
     python -m experiments.cv_nonconvexity.five_point --output runs/cv-examples/cv_five_point.json
