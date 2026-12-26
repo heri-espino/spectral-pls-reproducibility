@@ -1,0 +1,46 @@
+{
+  "python": "3.11.18",
+  "platform": "Windows-10-10.0.26100-SP0",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "threadpools": [
+    {
+      "user_api": "blas",
+      "internal_api": "mkl",
+      "num_threads": 1,
+      "prefix": "mkl_rt",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\mkl_rt.3.dll",
+      "version": "2026.2-Product",
+      "threading_layer": "intel"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libiomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libiomp5md.dll",
+      "version": null
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libomp",
+      "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libomp.dll",
+      "version": null
+    }
+  ],
+  "smoke": false,
+  "orders": [
+    1,
+    2,
+    3
+  ],
+  "searches": 19530,
+  "complete_searches": 19530,
+  "failed_searches": 0,
+  "resumed_from_records": 19530,
+  "session_history": "timing_sessions.json",
+  "environment_scope": "Original final checkpoint (zero new rows). Use timing_sessions.json for the source and zero-based half-open interval of each execution."
+}

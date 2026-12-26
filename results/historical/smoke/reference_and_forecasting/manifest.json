@@ -1,0 +1,17 @@
+{
+  "seed": 32,
+  "n": 128,
+  "training_points": 89,
+  "sigma": 0.5,
+  "orders": [
+    1
+  ],
+  "criteria": [
+    "cv",
+    "gcv",
+    "sure"
+  ],
+  "paths": 3,
+  "selection_uses_training_only": true,
+  "forecast_errors_are_descriptive": true
+}

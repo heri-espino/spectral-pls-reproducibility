@@ -1,0 +1,80 @@
+{
+  "source_commit": "44bb88a686ba83693101724f802f50e0f488392f",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "windows": {
+    "status": "Conda solve only, no Windows execution",
+    "conda_packages": 95,
+    "mkl": "2026.2.1",
+    "pip_wheels_downloaded": 24
+  },
+  "linux": {
+    "pip": {
+      "python": "3.11.18",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "complete_searches": 45,
+      "failed_searches": 0,
+      "blas": [
+        {
+          "internal_api": "openblas",
+          "version": "0.3.30",
+          "num_threads": 1,
+          "architecture": "SkylakeX"
+        },
+        {
+          "internal_api": "openblas",
+          "version": "0.3.31.188.0",
+          "num_threads": 1,
+          "architecture": "SkylakeX"
+        }
+      ],
+      "sympy": "1.14.0",
+      "evaluations": 225,
+      "paired_agreements": 36,
+      "certificate_matches": true,
+      "validation": {
+        "cases": 3,
+        "orders": [
+          1
+        ],
+        "lambdas": [
+          1.0
+        ],
+        "maximum_score_error": 1.1102230246251565e-15,
+        "maximum_fit_error": 1.5751289161869408e-15
+      }
+    },
+    "conda": {
+      "python": "3.11.18",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "complete_searches": 45,
+      "failed_searches": 0,
+      "blas": [
+        {
+          "internal_api": "openblas",
+          "version": "0.3.34",
+          "num_threads": 1,
+          "architecture": "Cooperlake"
+        }
+      ],
+      "sympy": "1.14.0",
+      "evaluations": 225,
+      "paired_agreements": 36,
+      "certificate_matches": true,
+      "validation": {
+        "cases": 3,
+        "orders": [
+          1
+        ],
+        "lambdas": [
+          1.0
+        ],
+        "maximum_score_error": 1.1102230246251565e-15,
+        "maximum_fit_error": 1.5751289161869408e-15
+      }
+    }
+  },
+  "full_run": false
+}

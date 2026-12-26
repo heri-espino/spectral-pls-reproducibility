@@ -1,0 +1,234 @@
+{
+  "legacy_records_without_session_metadata": 0,
+  "sessions": [
+    {
+      "started_utc": "2026-12-26T00:46:17.075398+00:00",
+      "start_record": 0,
+      "python": "3.11.18",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "mkl",
+          "num_threads": 1,
+          "prefix": "mkl_rt",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-locked\\Library\\bin\\mkl_rt.3.dll",
+          "version": "2026.2-Product",
+          "threading_layer": "intel"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-locked\\Library\\bin\\libiomp5md.dll",
+          "version": null
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-locked\\Library\\bin\\libomp.dll",
+          "version": null
+        }
+      ],
+      "host": "PCAG103A-15",
+      "source": "replication",
+      "end_record_exclusive": 6045
+    },
+    {
+      "started_utc": "2026-12-18T15:26:12.716562+00:00",
+      "start_record": 6045,
+      "python": "3.11.18",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "mkl",
+          "num_threads": 1,
+          "prefix": "mkl_rt",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\mkl_rt.3.dll",
+          "version": "2026.2-Product",
+          "threading_layer": "intel"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libiomp5md.dll",
+          "version": null
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libomp.dll",
+          "version": null
+        }
+      ],
+      "source": "original",
+      "end_record_exclusive": 12245
+    },
+    {
+      "started_utc": "2026-12-19T09:24:21.524673+00:00",
+      "start_record": 12245,
+      "python": "3.11.18",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "mkl",
+          "num_threads": 1,
+          "prefix": "mkl_rt",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\mkl_rt.3.dll",
+          "version": "2026.2-Product",
+          "threading_layer": "intel"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libiomp5md.dll",
+          "version": null
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libomp.dll",
+          "version": null
+        }
+      ],
+      "source": "original",
+      "end_record_exclusive": 12865
+    },
+    {
+      "started_utc": "2026-12-19T18:31:30.352629+00:00",
+      "start_record": 12865,
+      "python": "3.11.18",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "mkl",
+          "num_threads": 1,
+          "prefix": "mkl_rt",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\mkl_rt.3.dll",
+          "version": "2026.2-Product",
+          "threading_layer": "intel"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libiomp5md.dll",
+          "version": null
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libomp.dll",
+          "version": null
+        }
+      ],
+      "source": "original",
+      "end_record_exclusive": 19220
+    },
+    {
+      "started_utc": "2026-12-20T19:16:59.478740+00:00",
+      "start_record": 19220,
+      "python": "3.11.18",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "mkl",
+          "num_threads": 1,
+          "prefix": "mkl_rt",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\mkl_rt.3.dll",
+          "version": "2026.2-Product",
+          "threading_layer": "intel"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libiomp5md.dll",
+          "version": null
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libomp.dll",
+          "version": null
+        }
+      ],
+      "source": "original",
+      "end_record_exclusive": 19530
+    },
+    {
+      "started_utc": "2026-12-21T01:01:48.752247+00:00",
+      "start_record": 19530,
+      "python": "3.11.18",
+      "platform": "Windows-10-10.0.26100-SP0",
+      "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+      "numpy": "2.4.6",
+      "scipy": "1.17.1",
+      "threadpools": [
+        {
+          "user_api": "blas",
+          "internal_api": "mkl",
+          "num_threads": 1,
+          "prefix": "mkl_rt",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\mkl_rt.3.dll",
+          "version": "2026.2-Product",
+          "threading_layer": "intel"
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libiomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libiomp5md.dll",
+          "version": null
+        },
+        {
+          "user_api": "openmp",
+          "internal_api": "openmp",
+          "num_threads": 1,
+          "prefix": "libomp",
+          "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-reproducibility\\Library\\bin\\libomp.dll",
+          "version": null
+        }
+      ],
+      "source": "original",
+      "end_record_exclusive": 19530
+    }
+  ]
+}

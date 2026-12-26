@@ -1,0 +1,65 @@
+{
+  "original_commit": "3fa6c9218587b637c04acaabae845d47544c4343",
+  "replication_commit": "1e0e9a01da8e86631ceb6b662ffcbd170dfc85f2",
+  "integration_base": "e2c1269d6f9c8622c82e8e3b05c319728e31bc90",
+  "original_sha256": "5e020bea195a4794ba63b30a8b611681c53c6e5eb09df677eb516e72993baa84",
+  "replacement_sha256": "4ee47b98dc506db32851d10d999b878f5d040b192b00f3c4318432e2649aca2c",
+  "canonical_sha256": "33db923b1a72266c2ec0aa50c5621e4d01f7e5e772d98b00508e0dadae947e5e",
+  "key": [
+    "d",
+    "n",
+    "M",
+    "criterion",
+    "seed",
+    "method"
+  ],
+  "selection": "d=1 except (n,M)=(2048,400)",
+  "replaced": 6045,
+  "retained": 13485,
+  "changed_indices": 0,
+  "max_normalized_score_change": 1.3877787807814457e-16,
+  "replication_environment": {
+    "python": "3.11.18",
+    "platform": "Windows-10-10.0.26100-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "threadpools": [
+      {
+        "user_api": "blas",
+        "internal_api": "mkl",
+        "num_threads": 1,
+        "prefix": "mkl_rt",
+        "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-locked\\Library\\bin\\mkl_rt.3.dll",
+        "version": "2026.2-Product",
+        "threading_layer": "intel"
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libiomp",
+        "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-locked\\Library\\bin\\libiomp5md.dll",
+        "version": null
+      },
+      {
+        "user_api": "openmp",
+        "internal_api": "openmp",
+        "num_threads": 1,
+        "prefix": "libomp",
+        "filepath": "C:\\Users\\175199\\AppData\\Local\\miniconda3\\envs\\spectral-pls-locked\\Library\\bin\\libomp.dll",
+        "version": null
+      }
+    ],
+    "smoke": false,
+    "orders": [
+      1
+    ],
+    "searches": 6045,
+    "complete_searches": 6045,
+    "failed_searches": 0,
+    "resumed_from_records": 0,
+    "session_history": "timing_sessions.json",
+    "environment_scope": "current execution only; see session history for earlier records"
+  }
+}
