@@ -42,5 +42,5 @@
   "failed_searches": 0,
   "resumed_from_records": 19530,
   "session_history": "timing_sessions.json",
-  "environment_scope": "current execution only; see session history for earlier records"
+  "environment_scope": "Original final checkpoint (zero new rows). Use timing_sessions.json for the source and zero-based half-open interval of each execution."
 }

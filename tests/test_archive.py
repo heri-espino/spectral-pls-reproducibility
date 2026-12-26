@@ -23,7 +23,7 @@ def test_archive_checksums():
         paths.add(path)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, name
     assert paths == {p for p in RESULTS.rglob("*") if p.is_file() and p != manifest}
-    assert len(paths) == 99
+    assert len(paths) == 96
 
 
 def test_replay_preserves_five_point_certificate(tmp_path):
@@ -47,8 +47,8 @@ def test_publication_summary(tmp_path):
         "selected_index_differences": 0,
         "matched_five_method_groups": 3906,
         "configurations": 126,
-        "searches_without_session_metadata": 6045,
-        "total_ms_winner_counts": {"Right": 89, "Banded": 19, "Gram": 17, "SVD": 1},
+        "searches_without_session_metadata": 0,
+        "total_ms_winner_counts": {"Right": 90, "Banded": 19, "Gram": 17},
         "first_ms_winner_counts": {"Banded": 66, "Naive": 60},
     }
     methods = ("SVD", "Right", "Gram", "Banded", "Naive")
@@ -62,7 +62,7 @@ def test_publication_summary(tmp_path):
 
 @pytest.mark.parametrize(("file", "rounded"), [
     ("criterion_profile", [
-        ("3.77e-15", "7.06e-12", "1.31e-09"), ("3.92e-13", "1.38e-06", "9.81e-03"),
+        ("3.77e-15", "7.06e-12", "1.31e-09"), ("3.91e-13", "1.38e-06", "9.81e-03"),
         ("1.60e-13", "1.46e-07", "1.60e-03"), ("3.12e-13", "1.60e-07", "1.59e-03"),
     ]),
     ("fitted_trend", [
@@ -115,3 +115,49 @@ def test_beta_illustration_stationary_points():
     for row in rows:
         assert float(row["mu"]) == pytest.approx(0.0005865443814)
         assert float(row["direct_rmse"]) == pytest.approx(float(row["cv_rmse"]), abs=1e-10)
+
+
+def test_session_coverage_and_observed_reference():
+    import json
+    import numpy as np
+    from scipy.stats import beta
+
+    rows, legacy = read_benchmark(BENCHMARK)
+    assert legacy == 0
+    sessions = json.loads((BENCHMARK / "timing_sessions.json").read_text())["sessions"]
+    offset = 0
+    for session in sessions:
+        assert session["start_record"] == offset
+        end = session["end_record_exclusive"]
+        assert offset <= end <= len(rows)
+        assert session["started_utc"] and session["platform"] and session["processor"]
+        assert (session["python"], session["numpy"], session["scipy"]) == (
+            "3.11.18", "2.4.6", "1.17.1")
+        pools = [p for p in session["threadpools"] if p["user_api"] == "blas"]
+        assert pools and all(p["internal_api"] == "mkl" and p["num_threads"] == 1 for p in pools)
+        for row in rows[offset:end]:
+            d, n, grid, _, _, _ = timing_key(row)
+            replaced = d == 1 and (n, grid) != (2048, 400)
+            assert session["source"] == ("replication" if replaced else "original")
+        offset = end
+    assert offset == len(rows) == 19530
+
+    provenance = json.loads((BENCHMARK / "replication_verification.json").read_text())
+    data = (BENCHMARK / "new_timings.csv").read_bytes()
+    assert hashlib.sha256(data).hexdigest() == provenance["canonical_sha256"]
+    subset = b"".join(data.splitlines(True)[:6046])
+    # The Windows replication used CRLF for its header.
+    subset = subset.replace(b"error\n", b"error\r\n", 1)
+    assert hashlib.sha256(subset).hexdigest() == provenance["replacement_sha256"]
+    references = {}
+    for row in rows:
+        d, n, grid, _, seed, _ = timing_key(row)
+        assert row["status"] == "complete"
+        assert all(int(row[k]) == grid for k in ("planned", "attempted", "completed"))
+        key = (d, n, seed)
+        if key not in references:
+            x = np.linspace(0, 1, n)
+            y = .6 * beta.pdf(x, 30, 17) + .4 * beta.pdf(x, 3, 11)
+            y += .5 * np.random.default_rng(seed).normal(size=n)
+            references[key] = np.diff(y, n=d).mean()
+        assert abs(float(row["mu"]) - references[key]) < 1e-13
