@@ -60,7 +60,7 @@ def write_json(path, data):
     atomic_write(path, lambda stream: json.dump(data, stream, indent=2, default=str))
 
 
-def run_timing(out, smoke, resume=False):
+def run_timing(out, smoke, resume=False, *, cells=None):
     out.mkdir(parents=True, exist_ok=True)
     file = out / 'new_timings.csv'
     if file.exists() and not resume:
@@ -71,6 +71,10 @@ def run_timing(out, smoke, resume=False):
     grids = (5,) if smoke else GRIDS
     seeds = (0,) if smoke else SEEDS
     expected_keys = timing_keys(sizes, grids, seeds)
+    if cells is not None:
+        if not cells or not cells <= {k[:4] for k in expected_keys}:
+            raise ValueError("Invalid timing cells")
+        expected_keys = {k for k in expected_keys if k[:4] in cells}
     rows, seen = load_checkpoint(file, expected_keys) if resume else ([], set())
     initial = len(rows)
     print(f'Checkpoint: {initial}/{len(expected_keys)} records; {len(expected_keys)-initial} remaining', flush=True)
@@ -82,6 +86,10 @@ def run_timing(out, smoke, resume=False):
                    'start_record': initial, 'python': platform.python_version(),
                    'platform': platform.platform(), 'processor': platform.processor(),
                    'numpy': np.__version__, 'scipy': scipy.__version__, 'threadpools': pools}
+        if cells is not None:
+            session['host'] = platform.node()
+            if initial and not history_path.exists():
+                raise ValueError("Missing selective session history")
         if history_path.exists():
             history = json.loads(history_path.read_text(encoding='utf-8'))
         else:
@@ -91,6 +99,8 @@ def run_timing(out, smoke, resume=False):
         for d in (1,2,3):
             bench.D = d
             for n in sizes:
+                if cells is not None and not any(k[:2] == (d,n) for k in cells):
+                    continue
                 if all((d,n,M,c,seed,m) in seen for M in grids
                        for c in bench.CRITERIA for seed in seeds for m in bench.METHODS):
                     continue
@@ -100,6 +110,8 @@ def run_timing(out, smoke, resume=False):
                           lapack_driver='gesvd')**2
                 lr = np.log(rho)
                 for M in grids:
+                    if cells is not None and not any(k[:3] == (d,n,M) for k in cells):
+                        continue
                     if all((d,n,M,c,seed,m) in seen for c in bench.CRITERIA
                            for seed in seeds for m in bench.METHODS):
                         continue
@@ -111,6 +123,8 @@ def run_timing(out, smoke, resume=False):
                                    u-lr.max()-1e-12, u-lr.min()+1e-12)
                         lams.append(np.exp(z))
                     for c in bench.CRITERIA:
+                        if cells is not None and (d,n,M,c) not in cells:
+                            continue
                         before = len(rows)
                         for seed in seeds:
                             if all((d,n,M,c,seed,m) in seen for m in bench.METHODS):
@@ -135,13 +149,13 @@ def run_timing(out, smoke, resume=False):
                                 w.writerows(rows)
                             atomic_write(file, save)
                             print(f'd={d} n={n} M={M} {c}: {len(rows)}/{len(expected_keys)} records', flush=True)
-    expected = 45 if smoke else 19530
+    expected = len(expected_keys) if cells is not None else (45 if smoke else 19530)
     if len(rows) != expected or seen != expected_keys:
         raise RuntimeError(f'Expected {expected} timing searches, wrote {len(rows)}')
     write_json(out/'environment.json', {'python':platform.python_version(),
         'platform':platform.platform(),'processor':platform.processor(),'numpy':np.__version__,
         'scipy':scipy.__version__,'threadpools':pools,'smoke':smoke,
-        'orders':[1,2,3],'searches':len(rows),
+        'orders':sorted({k[0] for k in expected_keys}),'searches':len(rows),
         'complete_searches':sum(row['status']=='complete' for row in rows),
         'failed_searches':sum(row['status']=='failed' for row in rows),
         'resumed_from_records':initial,

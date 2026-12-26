@@ -9,3 +9,17 @@ Fresh smoke and full modes write under `runs/` and can resume a validated timing
 Release environment snapshots are documented in [environments](environments/README.md). Both Linux installations passed the archive and lock checks, replay and smoke. The Linux Conda builds were installed with micromamba from a local mirror of the 108 SHA-256-verified files. Both installations reproduced identical replay tables and manifests. Windows has a 95-package Conda solution and verified wheel availability. The author subsequently reported a successful Windows installation, eight passing tests and publication replay. The environment snapshot describes the original Linux verification session. The locks describe release checks, not a reconstruction of missing session metadata.
 
 For version 1.0.0, use the complete source tree and [release notes](RELEASE_NOTES.md). The former development hashes in this file and the environment record document provenance before consolidation. Replay uses the tracked files directly. Zenodo registered v1.0.0 on 2026-12-24 as [10.5281/zenodo.25615000](https://doi.org/10.5281/zenodo.25615000). Keep this version-specific DOI in citations of the benchmark.
+
+## experiment001 — selective timing replication
+
+The original 6,045 unlogged records cover 39 complete first-order cells
+(all except n=2048 with M=400). The other 13,485 rows are excluded.
+From the repository root run `python experiment001.py` to verify the archive
+and display the selection. In the locked environment on PCAG103A-15 use
+`python experiment001.py --run` once, or `python experiment001.py --resume`
+after interruption. Each completed criterion cell is checkpointed.
+Preserve runs/experiment001 externally, including CSV, session history,
+environment and comparison JSON. Review failures, index changes, score
+differences and timing changes before considering a new publication archive.
+The original records remain unaltered and their session metadata remain unknown.
+No new VM measurements are included in this branch.
