@@ -1,8 +1,10 @@
-# Spectral PLS — Reproducibility Package v1.0.1
+# Spectral PLS — Reproducibility Package v1.0.0
 
 This release accompanies *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares*. It includes the source code, mathematical certificates, archived measurements and reporting tools for the manuscript.
 
-## Changes since v1.0.0
+For the revised timings and observed-reference Figure 1, use [revision aa8c68c3](https://github.com/heri-espino/spectral-pls-reproducibility/tree/aa8c68c3990dfc895be96c308c505de657d7246e). The [Zenodo v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original results.
+
+## Revisions in the working tree
 
 - Figure 1 estimates the mean third difference from the observations. Each deletion fold uses complete stencils that exclude the held-out observation. The stationary-point CSV includes reconstruction error and the estimated reference.
 - All nine current figures use STIX typography. Replay regenerates timing and forecasting plots and copies the two archived CV plots.

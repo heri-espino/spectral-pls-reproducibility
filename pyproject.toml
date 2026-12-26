@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spectral-pls-reproducibility"
-version = "1.0.1"
+version = "1.0.0"
 description = "Reproducibility software for spectral smoothing parameter selection in finite-difference penalized least squares"
 readme = "README.md"
 keywords = ["smoothing", "cross-validation", "finite differences", "singular value decomposition"]
@@ -23,6 +23,7 @@ dependencies = [
 ]
 
 [project.urls]
+Zenodo = "https://doi.org/10.5281/zenodo.25615000"
 Repository = "https://github.com/heri-espino/spectral-pls-reproducibility"
 
 [project.optional-dependencies]

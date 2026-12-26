@@ -1,5 +1,7 @@
 # Reproducibility protocols
 
+For the revised timings and observed-reference Figure 1, use [revision aa8c68c3](https://github.com/heri-espino/spectral-pls-reproducibility/tree/aa8c68c3990dfc895be96c308c505de657d7246e). The [Zenodo v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original results.
+
 ## Manuscript-to-artifact map
 
 | Manuscript component | Immutable observations in `results/published/` | Default replay output in `supplementary_material/replay/` |

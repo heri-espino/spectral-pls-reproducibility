@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite version 1.0.1 of this software when using the code or archived results."
+message: "Please cite the Zenodo v1.0.0 archive and identify the Git revision used for the revised benchmark."
 type: software
 license: MIT
 title: "Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package"
-version: "1.0.1"
+version: "1.0.0"
+doi: "10.5281/zenodo.25615000"
 authors:
   - family-names: "Espino-Montelongo"
     given-names: "Heriberto"
