@@ -1,0 +1,15 @@
+{
+  "cases": 27,
+  "orders": [
+    1,
+    2,
+    3
+  ],
+  "lambdas": [
+    0.02,
+    1.0,
+    100.0
+  ],
+  "maximum_score_error": 8.331113576787175e-13,
+  "maximum_fit_error": 1.3722356584366935e-13
+}
