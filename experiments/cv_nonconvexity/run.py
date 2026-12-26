@@ -226,9 +226,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--beta-only", action="store_true", help="Generate manuscript Figure 1 only")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
-    four_point(args.output)
+    if not args.beta_only:
+        four_point(args.output)
     beta_illustration(args.output, 2001 if args.smoke else 6001)
 
 

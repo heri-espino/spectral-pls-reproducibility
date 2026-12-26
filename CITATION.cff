@@ -1,9 +1,9 @@
 cff-version: 1.2.0
-message: "Please cite version 1.1.0 of this software when using the code or archived results."
+message: "Please cite version 1.0.1 of this software when using the code or archived results."
 type: software
 license: MIT
 title: "Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package"
-version: "1.1.0"
+version: "1.0.1"
 authors:
   - family-names: "Espino-Montelongo"
     given-names: "Heriberto"

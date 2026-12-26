@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "spectral-pls-reproducibility"
-version = "1.1.0"
+version = "1.0.1"
 description = "Reproducibility software for spectral smoothing parameter selection in finite-difference penalized least squares"
 readme = "README.md"
 keywords = ["smoothing", "cross-validation", "finite differences", "singular value decomposition"]
@@ -34,4 +34,3 @@ package-dir = {"" = "src"}
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["trendestimation*", "awesomefigures*"]
-

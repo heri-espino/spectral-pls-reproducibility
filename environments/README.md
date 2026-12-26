@@ -1,6 +1,6 @@
 # Release environments
 
-These installation snapshots target CPython 3.11.18 on x86-64. The original benchmark records live in [the publication archive](../results/published/matched_timing_benchmark/). The recorded Windows sessions used one Intel MKL BLAS thread and reported MKL 2026.2-Product. No complete original package export is available. The first 6,045 searches lack session metadata. Use replay to recover the reported timings.
+These installation snapshots target CPython 3.11.18 on x86-64. The original benchmark records live in [the publication archive](../results/published/matched_timing_benchmark/). The recorded Windows sessions used one Intel MKL BLAS thread and reported MKL 2026.2-Product. No complete original package export is available. All 19,530 searches have session metadata. Use replay to recover the reported timings.
 
 ## Exact Conda builds
 

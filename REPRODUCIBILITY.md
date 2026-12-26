@@ -13,11 +13,13 @@
 
 Use the LaTeX fragments with the `booktabs` package. For the main third-order CV comparison, use `timing_d3_cv.tex` or the separate total-time and latency tables. The tables report medians in milliseconds. The corresponding wide CSV includes preparation, scoring, and reconstruction medians. `benchmark_summary.csv` preserves full precision and gives timing counts, completion, paired agreement, and discrepancy maxima and medians for each order, size, grid, criterion, and implementation. The order-level discrepancy CSV also preserves full precision. The LaTeX discrepancy tables show three significant digits. `selection_discrepancies.tex` reports the maximum and median selected smoothness discrepancy and reference-grid regret by implementation and order.
 
-## Selective replication
+## Benchmark provenance
 
-The [separate replication](results/replications/experiment001/) covers all 6,045 searches from the 39 first-order cells without original session logs. The CSV, comparison and new environment logs describe the replication only. The original timing medians and winner counts use the 19,530 publication searches exclusively.
+The first 6,045 searches cover all first-order cells except the 400-point grid at n = 2,048. They replace the corresponding measurements in v1.0.0. The other 13,485 records are unchanged. Each session covers a zero-based interval from start_record up to but excluding end_record_exclusive. The final checkpoint contributed no rows. The logs establish software and processor configuration but do not identify every physical host. See [verification and source hashes](results/published/matched_timing_benchmark/replication_verification.json).
 
-Run `python experiment001.py` to verify the selection without measuring timings. The tests also check each replicated index and the recorded maximum normalized score change.
+## Figure 1
+
+Run `python -m experiments.cv_nonconvexity.run --beta-only --output runs/figure1` with a new output directory to reconstruct the observed-reference fits, stationary points and plot independently of replay.
 
 ## Archive and earlier runs
 
@@ -32,7 +34,7 @@ Run the integrity and archive-only regression checks from the repository root.
     shasum -a 256 -c results/checksums.sha256
     python -m pytest -q
 
-The [locked environments](environments/README.md) include pytest. The checksum manifest covers all 99 archived files. Tests check file coverage, benchmark keys and matched groups, and the manuscript's reported timing and discrepancy values.
+The [locked environments](environments/README.md) include pytest. The checksum manifest covers all 96 archived files. Tests check file coverage, benchmark keys and matched groups, and the manuscript's reported timing and discrepancy values.
 
 ## Matched timing protocol
 
@@ -42,7 +44,7 @@ BLAS is limited to one thread in the timing workflow. The method order rotates b
 
 Each search measures elapsed wall-clock time from the start of method preparation. Preparation ends when the scorer and reconstruction function are ready. First-score latency includes preparation and the first completed criterion evaluation. Scoring covers the full grid loop. Reconstruction includes selection of the first minimum and reconstruction of its fitted trend. Total time ends after the returned fit has passed the finiteness check. Medians use successful searches in each configuration and method, with a count for each available timing measurement. The lowest unrounded median wins each order/size/grid/criterion configuration. A tie would be listed jointly.
 
-`timing_sessions.json` records session start offsets and the software and thread pools reported at session start. `environment.json` describes the final execution, which started at offset 19,530. The documented sessions used Windows, Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1, and a one-thread MKL BLAS pool. Session-specific metadata are unavailable for the first 6,045 searches. Timings characterize this archive and depend on the machine and numerical libraries.
+`timing_sessions.json` records session start offsets and the software and thread pools reported at session start. `environment.json` describes the final execution, which started at offset 19,530. The documented sessions used Windows, Python 3.11.18, NumPy 2.4.6, SciPy 1.17.1, and a one-thread MKL BLAS pool. All 19,530 searches have session metadata. Timings characterize this archive and depend on the machine and numerical libraries.
 
 ## Numerical agreement
 
