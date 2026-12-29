@@ -17,7 +17,7 @@ METHOD_LABELS = {
     "Right": "Right-only SVD",
     "Gram": "Gram eigendecomposition",
     "Banded": "Banded Cholesky",
-    "Naive": "Explicit inversion",
+    "Naive": "Explicit dense inversion",
 }
 KEYS = ("d", "n", "M", "criterion", "method")
 ROW_END = r" \\"

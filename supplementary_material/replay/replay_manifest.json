@@ -1,0 +1,21 @@
+{
+  "searches": 19530,
+  "complete_searches": 19530,
+  "failed_searches": 0,
+  "criterion_evaluations": 4882500,
+  "nonreference_paired_comparisons": 15624,
+  "selected_index_agreements": 15624,
+  "selected_index_differences": 0,
+  "matched_five_method_groups": 3906,
+  "configurations": 126,
+  "searches_without_session_metadata": 0,
+  "total_ms_winner_counts": {
+    "Right": 90,
+    "Banded": 19,
+    "Gram": 17
+  },
+  "first_ms_winner_counts": {
+    "Naive": 60,
+    "Banded": 66
+  }
+}

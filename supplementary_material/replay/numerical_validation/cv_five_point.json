@@ -1,0 +1,40 @@
+{
+  "y": [
+    2,
+    -5,
+    -2,
+    1,
+    5
+  ],
+  "d": 1,
+  "mu": 0,
+  "objective": "(94080*lambda**12 + 1060800*lambda**11 + 5256936*lambda**10 + 15019784*lambda**9 + 27346644*lambda**8 + 33275432*lambda**7 + 27764449*lambda**6 + 16070540*lambda**5 + 6438832*lambda**4 + 1751032*lambda**3 + 308320*lambda**2 + 31696*lambda + 1444)/(5120*lambda**12 + 58880*lambda**11 + 293440*lambda**10 + 835520*lambda**9 + 1511440*lambda**8 + 1830720*lambda**7 + 1525920*lambda**6 + 884880*lambda**5 + 355700*lambda**4 + 97040*lambda**3 + 17120*lambda**2 + 1760*lambda + 80)",
+  "derivative_numerator": "168960*lambda**16 + 1188864*lambda**15 + 1843584*lambda**14 - 7279328*lambda**13 - 36714600*lambda**12 - 71231424*lambda**11 - 74084452*lambda**10 - 37878002*lambda**9 + 2260248*lambda**8 + 17549649*lambda**7 + 12964282*lambda**6 + 5167386*lambda**5 + 1236592*lambda**4 + 166776*lambda**3 + 8424*lambda**2 - 600*lambda - 72",
+  "derivative_denominator": "40960*lambda**18 + 706560*lambda**17 + 5552640*lambda**16 + 26380160*lambda**15 + 84820800*lambda**14 + 195888480*lambda**13 + 336702320*lambda**12 + 440576400*lambda**11 + 445248840*lambda**10 + 350524120*lambda**9 + 215771940*lambda**8 + 103768740*lambda**7 + 38760690*lambda**6 + 11110740*lambda**5 + 2394180*lambda**4 + 374800*lambda**3 + 40200*lambda**2 + 2640*lambda + 80",
+  "stationary_points": [
+    {
+      "lambda_bracket": [
+        "23209/356488",
+        "23623/362847"
+      ],
+      "multiplicity": 1,
+      "type": "minimum"
+    },
+    {
+      "lambda_bracket": [
+        "50845/77229",
+        "120119/182450"
+      ],
+      "multiplicity": 1,
+      "type": "maximum"
+    },
+    {
+      "lambda_bracket": [
+        "320151/94460",
+        "419894/123889"
+      ],
+      "multiplicity": 1,
+      "type": "minimum"
+    }
+  ]
+}

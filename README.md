@@ -1,6 +1,6 @@
 # Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares
 
-**Reproducibility package · Version 1.0.0** · [Zenodo DOI 10.5281/zenodo.25615000](https://doi.org/10.5281/zenodo.25615000) · [Release notes](RELEASE_NOTES.md)
+**Reproducibility package · Version 1.0.1** · [Zenodo · all versions](https://doi.org/10.5281/zenodo.25614999) · [Release notes](RELEASE_NOTES.md)
 
 This repository accompanies the manuscript by Heriberto Espino-Montelongo and Daniela Cortés-Toto. It supports the paper's spectral formulas for CV, GCV, and SURE, its examples of CV nonconvexity, the matched comparison of five grid-search implementations, and the use of empirical difference references for forecasting.
 
@@ -21,9 +21,11 @@ See [environment specifications](environments/README.md) for the Python 3.11.18 
 
 ## Reproduce the publication outputs
 
+Browse the included [figures](supplementary_material/replay/figures/), [tables](supplementary_material/replay/tables/), [numerical validation](supplementary_material/replay/numerical_validation/) and [benchmark summary](supplementary_material/replay/replay_manifest.json). To regenerate them, run
+
     python reproduce.py --mode replay
 
-Replay is the default. It reads the [publication archive](results/published/) and writes CSV and LaTeX tables, vector figures, archived numerical validation records, and a completion report under [supplementary_material](supplementary_material/README.md) in the generated replay directory. It computes summaries for all three orders from the existing observations. The archived CV figures are copied because the sampled curves were saved only as figures. Repeat the command to refresh the reports, or use `--output PATH` to choose another directory.
+Replay is the default. It reads the [publication archive](results/published/) and writes CSV and LaTeX tables, vector figures, archived numerical validation records, and a completion report under [supplementary_material](supplementary_material/README.md) in the tracked replay directory. It computes summaries for all three orders from the existing observations. The archived CV figures are copied because the sampled curves were saved only as figures. Repeat the command to refresh the reports, or use `--output PATH` to choose another directory.
 
 The [matched timing benchmark](results/published/matched_timing_benchmark/) contains 19,530 completed searches, 4,882,500 criterion evaluations, and 15,624 paired comparisons with two-sided SVD. All paired searches selected the same grid index as the reference. Criterion and trend discrepancies measure agreement with that implementation. Timing medians and rankings describe the archived measurements and depend on hardware, software, and BLAS configuration. The archive records the environment and session metadata. All 19,530 searches have session metadata.
 
@@ -45,9 +47,9 @@ Smoke runs reduced checks and a 45-search benchmark. Full runs the complete inde
 
 ## Citation
 
-Espino-Montelongo, H. (2026). *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package* (v1.0.0) [Computer software]. Zenodo. [10.5281/zenodo.25615000](https://doi.org/10.5281/zenodo.25615000).
+Espino-Montelongo, H. (2026). *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares: Computational Reproducibility Package* (v1.0.1) [Computer software]. [GitHub release](https://github.com/heri-espino/spectral-pls-reproducibility/releases/tag/v1.0.1).
 
-For the revised timings and observed-reference Figure 1, use [revision aa8c68c3](https://github.com/heri-espino/spectral-pls-reproducibility/tree/aa8c68c3990dfc895be96c308c505de657d7246e). The [Zenodo v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original results. [All versions](https://doi.org/10.5281/zenodo.25614999).
+The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25614999) covers all versions. The [v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original measurements and Figure 1.
 
 Use [CITATION.cff](CITATION.cff) for machine-readable software metadata. Cite the manuscript separately when discussing its methods.
 

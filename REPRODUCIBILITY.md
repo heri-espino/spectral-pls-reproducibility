@@ -1,6 +1,6 @@
 # Reproducibility protocols
 
-For the revised timings and observed-reference Figure 1, use [revision aa8c68c3](https://github.com/heri-espino/spectral-pls-reproducibility/tree/aa8c68c3990dfc895be96c308c505de657d7246e). The [Zenodo v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original results.
+Version 1.0.1 includes the [complete replay outputs](supplementary_material/replay/). Use `python reproduce.py --mode replay --output runs/check` to reproduce them separately. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25614999) covers all versions. The [v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original measurements and Figure 1.
 
 ## Manuscript-to-artifact map
 

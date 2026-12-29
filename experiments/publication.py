@@ -13,7 +13,7 @@ TIMING_STYLES = {
     "Right": ("Right-only", "o"),
     "Gram": ("Gram", "^"),
     "Banded": ("Banded", "X"),
-    "Naive": ("Naive dense", "*"),
+    "Naive": ("Explicit dense inversion", "*"),
 }
 
 

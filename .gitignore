@@ -3,7 +3,6 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 /runs/
-/supplementary_material/replay/
 /.venv/
 /build/
 /dist/

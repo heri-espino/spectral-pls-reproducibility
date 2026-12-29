@@ -1,10 +1,14 @@
-# Spectral PLS — Reproducibility Package v1.0.0
+# Spectral PLS — Reproducibility Package v1.0.1
 
 This release accompanies *Spectral Methods for Smoothing Parameter Selection in Finite-Difference Penalized Least Squares*. It includes the source code, mathematical certificates, archived measurements and reporting tools for the manuscript.
 
-For the revised timings and observed-reference Figure 1, use [revision aa8c68c3](https://github.com/heri-espino/spectral-pls-reproducibility/tree/aa8c68c3990dfc895be96c308c505de657d7246e). The [Zenodo v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original results.
+The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.25614999) covers all versions. The [v1.0.0 deposit](https://doi.org/10.5281/zenodo.25615000) preserves the original measurements and Figure 1.
 
-## Revisions in the working tree
+## Changes since v1.0.0
+
+- Included the complete replay output under `supplementary_material/replay/`, with figures, CSV and LaTeX tables, validation records and the benchmark summary.
+- Standardized the display name “Explicit dense inversion” in figures and tables. The raw method identifier remains unchanged.
+- Updated citation metadata, Zenodo links and reproduction instructions.
 
 - Figure 1 estimates the mean third difference from the observations. Each deletion fold uses complete stencils that exclude the held-out observation. The stationary-point CSV includes reconstruction error and the estimated reference.
 - All nine current figures use STIX typography. Replay regenerates timing and forecasting plots and copies the two archived CV plots.
